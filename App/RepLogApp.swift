@@ -41,6 +41,7 @@ struct RepLogApp: App {
             wipeStore()
         }
         let s = DataStore()
+        Settings.purgeRetiredKeys()
         let set = Settings()
         // Test hook: -DemoData seeds a small synthetic history (no real
         // training data) so the visual pass can capture populated screens.

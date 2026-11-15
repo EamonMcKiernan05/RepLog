@@ -24,9 +24,15 @@ final class Settings {
         static let defaultRest = "timer.defaultRest"
         static let keepScreenOn = "timer.keepScreenOn"
         static let finishReminder = "log.finishReminder"
-        static let analytics = "privacy.analytics"
         static let onboarded = "onboarded"
         static let singleLimbDefault = "singleLimbDefault"
+    }
+
+    /// Deletes settings whose control no longer exists, so a stale value cannot
+    /// survive in stored prefs after the UI for it is gone. Called once at launch.
+    static func purgeRetiredKeys() {
+        // "privacy.analytics" belonged to the "Send Anonymous Analytics" toggle.
+        UserDefaults.standard.removeObject(forKey: "privacy.analytics")
     }
 
     // MARK: Backing stored properties (observed), initialised from UserDefaults.
@@ -55,8 +61,6 @@ final class Settings {
         UserDefaults.standard.object(forKey: Key.keepScreenOn) as? Bool ?? true
     private var _finishReminder: String =
         UserDefaults.standard.string(forKey: Key.finishReminder) ?? "off"
-    private var _analytics: Bool =
-        UserDefaults.standard.object(forKey: Key.analytics) as? Bool ?? true
     private var _onboarded: Bool =
         UserDefaults.standard.object(forKey: Key.onboarded) as? Bool ?? false
     private var _singleLimbDefault: Bool =
@@ -118,11 +122,6 @@ final class Settings {
     var finishReminder: String {
         get { _finishReminder }
         set { _finishReminder = newValue; UserDefaults.standard.set(newValue, forKey: Key.finishReminder) }
-    }
-    /// Toggle stays (plan: wired to nothing — nothing is sent).
-    var analytics: Bool {
-        get { _analytics }
-        set { _analytics = newValue; UserDefaults.standard.set(newValue, forKey: Key.analytics) }
     }
     var onboarded: Bool {
         get { _onboarded }

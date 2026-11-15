@@ -132,12 +132,6 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("default-rest-picker")
                 }
-                Section("Privacy") {
-                    Toggle("Send Anonymous Analytics", isOn: $settings.analytics)
-                    Text("Nothing is sent. This toggle exists for parity and is wired to nothing.")
-                        .font(.caption)
-                        .foregroundStyle(Palette.textSecondary)
-                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
