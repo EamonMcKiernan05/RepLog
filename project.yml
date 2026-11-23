@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1.12"
-    CURRENT_PROJECT_VERSION: "15"
+    MARKETING_VERSION: "1.1.13"
+    CURRENT_PROJECT_VERSION: "16"
     GENERATE_INFOPLIST_FILE: NO
     # Eamon's Apple Developer team (Individual, paid). With Automatic
     # signing this lets Xcode create the explicit App ID + profile the
