@@ -69,6 +69,7 @@ struct RepLogApp: App {
                     .environment(settings)
                     .environment(router)
                     .tint(Palette.accent)
+                    .modifier(DevChrome())
             }
         }
         // No .modelContainer(): nothing uses @Query or the modelContext

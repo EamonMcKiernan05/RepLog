@@ -25,7 +25,16 @@ final class HealthService {
     private(set) var isAvailable = false
 
     init() {
+        #if REPLOG_DEV
+        // RepLog Dev: Apple Health is off, always. The Dev App ID has no HealthKit
+        // entitlement, every Health call here is gated on isAvailable, and the
+        // Dev build is meant for disposable test workouts — so a test workout or
+        // bodyweight can never be written into Eamon's real Apple Health data
+        // (nor read out of it). The Settings toggle is disabled too.
+        isAvailable = false
+        #else
         isAvailable = HKHealthStore.isHealthDataAvailable()
+        #endif
     }
 
     private var readTypes: Set<HKQuantityType> {

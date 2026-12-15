@@ -82,6 +82,80 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.im.eamon.replog
+  # RepLog Dev — a second, separately installed app built from the same sources.
+  # Distinct bundle id, widget id and app group, so it has its own container
+  # (SwiftData store, UserDefaults), its own settings and its own Live Activity
+  # host, and sits beside the real RepLog on the phone. It has NO HealthKit
+  # entitlement and HealthService is compiled off under REPLOG_DEV: a test
+  # workout in Dev can never write to Eamon's real Apple Health records.
+  RepLogDev:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Models
+      - Store
+      - Engine
+      - Features
+      - DesignSystem
+      - Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: im.eamon.replog.dev
+        INFOPLIST_FILE: App/RepLogDev-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDev
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_PREVIEWS: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG REPLOG_DEV
+    info:
+      path: App/RepLogDev-Info.plist
+      properties:
+        CFBundleDisplayName: RepLog Dev
+        CFBundleIconName: AppIconDev
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSSupportsLiveActivities: true
+        NSHealthShareUsageDescription: "RepLog reads your bodyweight from Apple Health so bodyweight exercises and volume maths are accurate."
+        NSHealthUpdateUsageDescription: "RepLog writes your workouts and bodyweight to Apple Health."
+    entitlements:
+      path: App/RepLogDev.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.im.eamon.replog.dev
+    dependencies:
+      - target: RepLogDevWidget
+  RepLogDevWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - path: Features/Integrations/WorkoutAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: im.eamon.replog.dev.widget
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 7729UBUJQX
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG REPLOG_DEV
+    info:
+      path: Widget/RepLogDevWidget-Info.plist
+      properties:
+        CFBundleDisplayName: RepLog Dev Widget
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSSupportsLiveActivities: true
+    entitlements:
+      path: Widget/RepLogDevWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.im.eamon.replog.dev
   RepLogTests:
     type: bundle.unit-test
     platform: iOS
@@ -119,5 +193,14 @@ schemes:
       targets:
         - RepLogTests
         - RepLogUITests
+    profile:
+      config: Release
+  RepLogDev:
+    build:
+      targets:
+        RepLogDev: all
+        RepLogDevWidget: all
+    run:
+      config: Debug
     profile:
       config: Release
