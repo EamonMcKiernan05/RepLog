@@ -134,13 +134,10 @@ targets:
         NSSupportsLiveActivities: true
         NSHealthShareUsageDescription: "RepLog reads your bodyweight from Apple Health so bodyweight exercises and volume maths are accurate."
         NSHealthUpdateUsageDescription: "RepLog writes your workouts and bodyweight to Apple Health."
-    entitlements:
-      path: App/RepLogDev.entitlements
-      properties:
-        com.apple.developer.healthkit: true
-        com.apple.developer.healthkit.access: []
-        com.apple.security.application-groups:
-          - group.im.eamon.replog.dev
+    # No entitlements until the Dev App ID exists: with HealthKit + App Groups the target
+    # needs an explicit App ID + profile, and Xcode has no account to create one, so the
+    # team wildcard profile is the only thing that can sign it. Consequence: Apple Health
+    # stays inert in Dev (toggling it will fail) — everything else is identical to RepLog.
     dependencies:
       - target: RepLogDevWidget
   RepLogDevWidget:
@@ -167,11 +164,7 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
         NSSupportsLiveActivities: true
-    entitlements:
-      path: Widget/RepLogDevWidget.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.im.eamon.replog.dev
+    # no App Group entitlement — see the RepLogDev target note (wildcard profile signs both).
   RepLogTests:
     type: bundle.unit-test
     platform: iOS
