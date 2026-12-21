@@ -20,7 +20,13 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App
+      # both app targets compile the same App folder; each one's Info.plist must stay out of
+      # the other's (and its own) Copy Bundle Resources or Xcode does "Multiple commands
+      # produce .../Info.plist" (RepLogDev copied App/Info.plist over its processed one)
+      - path: App
+        excludes:
+          - Info.plist
+          - RepLogDev-Info.plist
       - Models
       - Store
       - Engine
@@ -60,7 +66,10 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Widget
+      - path: Widget
+        excludes:
+          - RepLogWidget-Info.plist
+          - RepLogDevWidget-Info.plist
       - path: Features/Integrations/WorkoutAttributes.swift
     settings:
       base:
@@ -92,7 +101,13 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App
+      # both app targets compile the same App folder; each one's Info.plist must stay out of
+      # the other's (and its own) Copy Bundle Resources or Xcode does "Multiple commands
+      # produce .../Info.plist" (RepLogDev copied App/Info.plist over its processed one)
+      - path: App
+        excludes:
+          - Info.plist
+          - RepLogDev-Info.plist
       - Models
       - Store
       - Engine
@@ -133,7 +148,10 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Widget
+      - path: Widget
+        excludes:
+          - RepLogWidget-Info.plist
+          - RepLogDevWidget-Info.plist
       - path: Features/Integrations/WorkoutAttributes.swift
     settings:
       base:
