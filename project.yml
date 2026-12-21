@@ -91,12 +91,10 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.im.eamon.replog
-  # RepLog Dev — a second, separately installed app built from the same sources.
-  # Distinct bundle id, widget id and app group, so it has its own container
-  # (SwiftData store, UserDefaults), its own settings and its own Live Activity
-  # host, and sits beside the real RepLog on the phone. It has NO HealthKit
-  # entitlement and HealthService is compiled off under REPLOG_DEV: a test
-  # workout in Dev can never write to Eamon's real Apple Health records.
+  # RepLog Dev — the same app under a distinct bundle id, widget id and app group so it
+  # installs beside the real RepLog with its own sandbox (SwiftData store, UserDefaults,
+  # Live Activity host). Same sources, same entitlements, same behaviour: the only
+  # differences from RepLog are the bundle ids and the DEV app icon.
   RepLogDev:
     type: application
     platform: iOS
@@ -123,7 +121,6 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
         ENABLE_PREVIEWS: YES
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG REPLOG_DEV
     info:
       path: App/RepLogDev-Info.plist
       properties:
@@ -137,11 +134,13 @@ targets:
         NSSupportsLiveActivities: true
         NSHealthShareUsageDescription: "RepLog reads your bodyweight from Apple Health so bodyweight exercises and volume maths are accurate."
         NSHealthUpdateUsageDescription: "RepLog writes your workouts and bodyweight to Apple Health."
-    # No entitlements on purpose: the Dev App ID has no provisioning profile and there is no
-    # Xcode account session to create one, so the only profile that can sign this build is
-    # the team wildcard ("iOS Team Provisioning Profile: *") — which cannot carry App Groups.
-    # Nothing in the code reads an app-group container (the one suiteName: use is the app's
-    # own bundle id), so the Dev app's isolation rests on its bundle id: own sandbox, own store.
+    entitlements:
+      path: App/RepLogDev.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+        com.apple.security.application-groups:
+          - group.im.eamon.replog.dev
     dependencies:
       - target: RepLogDevWidget
   RepLogDevWidget:
@@ -159,7 +158,6 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: 7729UBUJQX
         SKIP_INSTALL: YES
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG REPLOG_DEV
     info:
       path: Widget/RepLogDevWidget-Info.plist
       properties:
@@ -169,7 +167,11 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
         NSSupportsLiveActivities: true
-    # no App Group entitlement — see the RepLogDev target note (wildcard profile signs both).
+    entitlements:
+      path: Widget/RepLogDevWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.im.eamon.replog.dev
   RepLogTests:
     type: bundle.unit-test
     platform: iOS

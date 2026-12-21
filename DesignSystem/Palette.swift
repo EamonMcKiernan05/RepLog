@@ -19,13 +19,7 @@ enum Palette {
     }
 
     /// Teal accent ≈ #58C5D1 — selected tab, actions, timer ring, PRs.
-    /// RepLog Dev overrides it with orange: the Dev install sits next to the real
-    /// app and has to read as a different app from the first glance at a screen.
-    #if REPLOG_DEV
-    static let accent = Color(red: 1.0, green: 0.478, blue: 0.0)
-    #else
     static let accent = Color(red: 0x58 / 255, green: 0xC5 / 255, blue: 0xD1 / 255)
-    #endif
 
     static var textPrimary: Color { .primary }
     static var textSecondary: Color { .secondary }

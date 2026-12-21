@@ -58,11 +58,7 @@ struct ProfileTabView: View {
                 }
                 Section("About") {
                     HStack {
-                        #if REPLOG_DEV
-                        Text("RepLog Dev")
-                        #else
                         Text("RepLog")
-                        #endif
                         Spacer()
                         // Read from the bundle: a hard-coded version goes stale
                         // the moment the build number moves (it said 1.1.7 on a
@@ -117,17 +113,7 @@ struct SettingsView: View {
                     }
                 }
                 Section("Integrations") {
-                    #if REPLOG_DEV
-                    // RepLog Dev: the Dev App ID carries no HealthKit entitlement and
-                    // HealthService is compiled off, so the toggle is inert here.
                     Toggle("Apple Health", isOn: $settings.healthEnabled)
-                        .disabled(true)
-                    Text("Off in RepLog Dev — this build never reads or writes Apple Health.")
-                        .font(.caption)
-                        .foregroundStyle(Palette.textSecondary)
-                    #else
-                    Toggle("Apple Health", isOn: $settings.healthEnabled)
-                    #endif
                 }
                 Section("Workout Log") {
                     Toggle("Autofill Weight", isOn: $settings.autofillWeight)
